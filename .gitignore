@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Coverage
+coverage/
+.vitest/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+~/.agentvision/cache/
+
+# Test fixtures
+tests/fixtures/*.png
+tests/fixtures/*.jpg
+tests/fixtures/*.mp4
+
+# Benchmark data
+benchmarks/results/
+benchmarks/datasets/
+
+# Plugin development
+plugins/*/node_modules/
+plugins/*/dist/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

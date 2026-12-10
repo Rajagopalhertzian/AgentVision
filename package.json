@@ -1,0 +1,140 @@
+{
+  "name": "agentvision",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cross-platform, agent-native MCP server for vision capabilities — local-first, composable, cost-aware",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "agentvision": "dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "build:prod": "npm run build && npm run lint && npm run test",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:inspector": "vitest run --reporter=verbose",
+    "test:coverage": "vitest run --coverage",
+    "benchmark": "tsx benchmarks/harness.ts",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"benchmarks/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"benchmarks/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist coverage .vitest",
+    "prepack": "npm run build:prod",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vision",
+    "image-analysis",
+    "computer-vision",
+    "ocr",
+    "object-detection",
+    "local-ai",
+    "ollama",
+    "llama-cpp",
+    "onnx",
+    "agent",
+    "ai-agent"
+  ],
+  "author": "AgentVision Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agentvision/agentvision.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agentvision/agentvision/issues"
+  },
+  "homepage": "https://github.com/agentvision/agentvision#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "os": [
+    "win32",
+    "linux",
+    "darwin"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@google/generative-ai": "^0.24.1",
+    "@huggingface/transformers": "^3.0.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "better-sqlite3": "^11.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "js-yaml": "^4.1.0",
+    "ollama": "^0.5.18",
+    "openai": "^7.71.0",
+    "ora": "^8.0.0",
+    "pino": "^9.0.0",
+    "pino-pretty": "^11.0.0",
+    "sharp": "^0.33.0",
+    "yaml": "^2.5.0",
+    "zod": "^3.23.0"
+  },
+  "optionalDependencies": {
+    "node-llama-cpp": "^3.0.0",
+    "onnxruntime-node": "^1.18.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^0.1.0",
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/js-yaml": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "sharp",
+      "node-llama-cpp",
+      "onnxruntime-node"
+    ]
+  },
+  "mcp": {
+    "name": "agentvision",
+    "version": "0.1.0",
+    "description": "Cross-platform vision MCP server for AI agents",
+    "tools": [
+      "analyze_image",
+      "describe_image",
+      "detect_objects",
+      "segment_image",
+      "extract_text",
+      "analyze_document",
+      "analyze_chart",
+      "analyze_diagram",
+      "analyze_ui",
+      "compare_images",
+      "extract_keyframes",
+      "analyze_video"
+    ],
+    "resources": [
+      "vision://cache/{hash}",
+      "vision://model/{name}/info",
+      "vision://model/{name}/benchmark"
+    ],
+    "prompts": [
+      "vision-analyze",
+      "vision-extract",
+      "vision-compare"
+    ]
+  }
+}

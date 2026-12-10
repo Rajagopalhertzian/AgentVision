@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@core/*": ["src/core/*"],
+      "@tools/*": ["src/tools/*"],
+      "@models/*": ["src/models/*"],
+      "@cache/*": ["src/cache/*"],
+      "@cost/*": ["src/cost/*"],
+      "@pipeline/*": ["src/pipeline/*"],
+      "@plugins/*": ["src/plugins/*"],
+      "@types/*": ["src/types/*"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*", "benchmarks/**/*"],
+  "exclude": ["node_modules", "dist", "coverage", ".vitest"],
+  "tsbuildinfo": "dist/tsconfig.tsbuildinfo"
+}
